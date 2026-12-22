@@ -2,8 +2,83 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Title="Статистика футбольной команды"
         x:Class="StudyPractice_C7124K_Var17.MainWindow"
-        Title="StudyPractice_C7124K_Var17">
-    Welcome to Avalonia!
+        Width="600"
+        Height="650"
+        MinWidth="500"
+        MinHeight="550"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel Margin="15">
+
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Статистика футбольной команды"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,20"/>
+
+        <StackPanel Spacing="10">
+
+            <!-- Название команды -->
+            <TextBlock Text="Название футбольной команды:"
+                       FontWeight="SemiBold"/>
+            <TextBox x:Name="InputTeam"
+                     Watermark="Например: Реал Мадрид"/>
+
+            <!-- Забитые голы -->
+            <TextBlock Text="Количество забитых голов:"
+                       FontWeight="SemiBold"/>
+            <TextBox x:Name="InputScored"
+                     Watermark="Например: 25"/>
+
+            <!-- Пропущенные голы -->
+            <TextBlock Text="Количество пропущенных голов:"
+                       FontWeight="SemiBold"/>
+            <TextBox x:Name="InputConceded"
+                     Watermark="Например: 12"/>
+
+            <!-- Выбор операции -->
+            <TextBlock Text="Выберите операцию:"
+                       FontWeight="SemiBold"
+                       Margin="0,10,0,0"/>
+
+            <RadioButton x:Name="RadioDifference"
+                         Content="Разница забитых и пропущенных голов"
+                         GroupName="OperationGroup"
+                         IsChecked="True"/>
+
+            <RadioButton x:Name="RadioRatio"
+                         Content="Соотношение забитых голов к пропущенным"
+                         GroupName="OperationGroup"/>
+
+            <RadioButton x:Name="RadioStyle"
+                         Content="Определение стиля игры команды"
+                         GroupName="OperationGroup"/>
+
+            <!-- Дополнительное условие -->
+            <CheckBox x:Name="CheckAverage"
+                      Content="Показать среднюю результативность за 10 матчей"
+                      Margin="0,10,0,0"/>
+
+            <!-- Кнопка расчёта -->
+            <Button x:Name="CalculateButton"
+                    Content="Рассчитать"
+                    Click="Calculate_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,10,0,0"/>
+
+            <!-- Результат -->
+            <TextBlock x:Name="ResultText"
+                       Text="Результат отобразится здесь"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="Blue"
+                       TextWrapping="Wrap"
+                       Margin="0,15,0,0"/>
+
+        </StackPanel>
+    </DockPanel>
 </Window>

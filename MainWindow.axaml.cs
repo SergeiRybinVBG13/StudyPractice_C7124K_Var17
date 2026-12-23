@@ -1,13 +1,57 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
+using System.IO;
 
 namespace StudyPractice_C7124K_Var17;
 
 public partial class MainWindow : Window
 {
+    private string resultColor = "Синий";
+    private double resultFontSize = 16;
+
+    private void LoadSettings()
+    {
+        if (!File.Exists("settings.txt"))
+            return;
+
+        string[] settings = File.ReadAllLines("settings.txt");
+
+        if (settings.Length < 2)
+            return;
+
+        resultColor = settings[0];
+
+        if (double.TryParse(settings[1],
+            System.Globalization.NumberStyles.Any,
+            System.Globalization.CultureInfo.InvariantCulture,
+            out double size))
+        {
+            if (size >= 10 && size <= 30)
+                resultFontSize = size;
+        }
+
+        ApplySettings();
+    }
+
+    private void ApplySettings()
+    {
+        ResultText.FontSize = resultFontSize;
+
+        ResultText.Foreground = resultColor switch
+        {
+            "Чёрный" => Brushes.Black,
+            "Красный" => Brushes.Red,
+            "Зелёный" => Brushes.Green,
+            _ => Brushes.Blue
+        };
+    }
+
+
     public MainWindow()
     {
         InitializeComponent();
+        LoadSettings();
     }
 
     // Очистка всех полей
@@ -32,24 +76,7 @@ public partial class MainWindow : Window
     // О программе
     private async void About_Click(object? sender, RoutedEventArgs e)
     {
-        var aboutWindow = new Window
-        {
-            Title = "О программе",
-            Width = 350,
-            Height = 200,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Content = new TextBlock
-            {
-                Text = "Программа «Статистика футбольной команды»\n\n"
-                     + "Учебная практика УП 01.01\n"
-                     + "Вариант №17\n\n"
-                     + "Разработано на C# и Avalonia UI.",
-                TextWrapping = Avalonia.Media.TextWrapping.Wrap,
-                Margin = new Avalonia.Thickness(15),
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-            }
-        };
-
+        var aboutWindow = new AboutWindow();
         await aboutWindow.ShowDialog(this);
     }
 
@@ -77,7 +104,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        string result = $"Статистика команды: {team}\n";
+        string result = $"Статистика команды {team}\n";
 
         if (RadioDifference.IsChecked == true)
         {
@@ -115,5 +142,12 @@ public partial class MainWindow : Window
         }
 
         ResultText.Text = result;
+    }
+
+    private async void Settings_Click(object? sender, RoutedEventArgs e)
+    {
+        var settingsWindow = new SettingsWindow();
+        await settingsWindow.ShowDialog(this);
+        LoadSettings();
     }
 }

@@ -10,6 +10,50 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
+    // Очистка всех полей
+    private void Clear_Click(object? sender, RoutedEventArgs e)
+    {
+        InputTeam.Text = "";
+        InputScored.Text = "";
+        InputConceded.Text = "";
+
+        RadioDifference.IsChecked = true;
+        CheckAverage.IsChecked = false;
+
+        ResultText.Text = "Результат отобразится здесь";
+    }
+
+    // Выход из приложения
+    private void Exit_Click(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    // О программе
+    private async void About_Click(object? sender, RoutedEventArgs e)
+    {
+        var aboutWindow = new Window
+        {
+            Title = "О программе",
+            Width = 350,
+            Height = 200,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = new TextBlock
+            {
+                Text = "Программа «Статистика футбольной команды»\n\n"
+                     + "Учебная практика УП 01.01\n"
+                     + "Вариант №17\n\n"
+                     + "Разработано на C# и Avalonia UI.",
+                TextWrapping = Avalonia.Media.TextWrapping.Wrap,
+                Margin = new Avalonia.Thickness(15),
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+            }
+        };
+
+        await aboutWindow.ShowDialog(this);
+    }
+
+
     private void Calculate_Click(object? sender, RoutedEventArgs e)
     {
         // Получаем название команды

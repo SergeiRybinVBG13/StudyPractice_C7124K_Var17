@@ -183,3 +183,4 @@ C:\Users\1\source\repos\StudyPractice_C7124K_Var17\obj\Debug\net10.0\refint\Stud
 C:\Users\1\source\repos\StudyPractice_C7124K_Var17\obj\Debug\net10.0\StudyPractice_C7124K_Var17.pdb
 C:\Users\1\source\repos\StudyPractice_C7124K_Var17\obj\Debug\net10.0\StudyPractice_C7124K_Var17.genruntimeconfig.cache
 C:\Users\1\source\repos\StudyPractice_C7124K_Var17\obj\Debug\net10.0\ref\StudyPractice_C7124K_Var17.dll
+C:\Users\User\source\repos\StudyPractice_C7124K_Var17\obj\Debug\net10.0\StudyPractice_C7124K_Var17.sourcelink.json

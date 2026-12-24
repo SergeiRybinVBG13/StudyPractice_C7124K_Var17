@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="StudyPractice_C7124K_Var17.AboutWindow"
+    Icon="avares://StudyPractice_C7124K_Var17/Assets/app.ico"
+    Title="О программе"
+    Width="400"
+    Height="250"
+    WindowStartupLocation="CenterOwner">
+ 
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="О программе"
+            FontSize="24"
+            FontWeight="Bold"
+            HorizontalAlignment="Center"/>
+        <TextBlock Text="Статистика футбольной команды"
+            FontSize="16"
+            HorizontalAlignment="Center"/>
+        <TextBlock Text="Выполнил:"
+            HorizontalAlignment="Center"/>
+        <TextBlock Text="Рыбин Сергей Станиславович"
+            HorizontalAlignment="Center"/>
+        <TextBlock Text="С7124К"
+            HorizontalAlignment="Center"/>
+        <TextBlock Text="Версия 1.0"
+            FontSize="10"
+            HorizontalAlignment="Center"/>
+        <Button Content="Закрыть"
+            HorizontalAlignment="Center"
+            Click="Close_Click"/>
+     </StackPanel>
+</Window>

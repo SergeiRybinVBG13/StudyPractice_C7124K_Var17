@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="StudyPractice_C7124K_Var17.SettingsWindow"
+        Icon="avares://StudyPractice_C7124K_Var17/Assets/app.ico"
+        Title="Настройки приложения"
+        Width="400"
+        Height="300"
+        MinWidth="350"
+        MinHeight="250"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20" Spacing="15">
+
+        <TextBlock Text="Настройки приложения"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Цвет текста результата:"
+                   FontWeight="SemiBold"/>
+
+        <ComboBox x:Name="ColorComboBox"
+                  SelectedIndex="0">
+            <ComboBoxItem Content="Синий"/>
+            <ComboBoxItem Content="Чёрный"/>
+            <ComboBoxItem Content="Красный"/>
+            <ComboBoxItem Content="Зелёный"/>
+        </ComboBox>
+
+        <TextBlock Text="Размер шрифта результата:"
+                   FontWeight="SemiBold"/>
+
+        <NumericUpDown x:Name="FontSizeInput"
+                       Minimum="10"
+                       Maximum="30"
+                       Value="16"/>
+
+        <Button Content="Сохранить настройки"
+                HorizontalAlignment="Stretch"
+                Click="Save_Click"/>
+
+    </StackPanel>
+</Window>
